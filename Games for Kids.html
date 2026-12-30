@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<!-- saved from url=(0018)https://grabe.com/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<!-- no-zoom: stops pinch, double-tap and ctrl/wheel zoom, iOS Safari included. Keep this block in every game page. -->
+<style>html{touch-action:pan-x pan-y}</style>
+<script>
+(function(){
+  function stop(e){ if (e.cancelable) e.preventDefault(); }
+  ['gesturestart','gesturechange','gestureend','dblclick'].forEach(function(t){ document.addEventListener(t, stop, {passive:false}); });
+  document.addEventListener('touchmove', function(e){ if (e.touches.length > 1 || (e.scale !== undefined && e.scale !== 1)) stop(e); }, {passive:false});
+  document.addEventListener('wheel', function(e){ if (e.ctrlKey) stop(e); }, {passive:false});
+  document.addEventListener('keydown', function(e){ if ((e.ctrlKey || e.metaKey) && /^[=+\-_0]$/.test(e.key)) stop(e); });
+})();
+</script>
+<title>Games for Hue</title>
+<meta name="description" content="Pick a game: letters, dinosaurs, ocean animals, coloring, spelling, bubbles, hide and seek, counting and more. First games for babies and toddlers.">
+<meta name="theme-color" content="#fff4d6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='%23ffb938'/%3E%3Crect x='11' y='11' width='42' height='42' rx='8' fill='%23fffdf8'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial Rounded MT Bold,Arial,sans-serif' font-weight='700' font-size='34' fill='%23b86a00'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://grabe.com/apple-touch-icon.png">
+<link rel="manifest" href="https://grabe.com/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Games for Hue">
+<meta name="application-name" content="Games for Hue">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- Link previews. If the site moves away from https://grabe.com/, change these URLs. -->
+<link rel="canonical" href="https://grabe.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://grabe.com/">
+<meta property="og:title" content="Games for Hue · ABC games for babies and toddlers">
+<meta property="og:description" content="Pick a game: letters, dinosaurs, ocean animals, coloring, spelling, bubbles, hide and seek, counting and more. Big buttons, friendly voices, no ads.">
+<meta property="og:image" content="https://grabe.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four big game buttons: an apple, a dinosaur, an octopus and a paint palette">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Games for Hue · ABC games for babies and toddlers">
+<meta name="twitter:description" content="Pick a game: letters, dinosaurs, ocean animals, coloring, spelling, bubbles, hide and seek, counting and more. Big buttons, friendly voices, no ads.">
+<meta name="twitter:image" content="https://grabe.com/og-image.png">
+<meta name="twitter:image:alt" content="Four big game buttons: an apple, a dinosaur, an octopus and a paint palette">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link rel="stylesheet" href="./Games for Hue_files/css2">
+<style>
+/* Home screen: one big picture button per game, in each game's own colours.
+   Tap one and it bounces, says its name, then opens the game.
+   A small script (fit, below) picks the number of columns that makes the buttons as big as
+   they can be with every game on screen, so adding a game needs no layout changes.
+   When that would make them too small for little fingers (phones), the buttons stay big and
+   the page scrolls instead, by finger or with the big arrow button. */
+:root {
+  --ink: #2d2440;
+  --face: #fffdf8;
+  --bg: #fff4d6;
+  --font-display: "Fredoka", "Baloo 2", "Arial Rounded MT Bold", system-ui, sans-serif;
+  --font-emoji: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  color-scheme: light;
+}
+
+html {
+  box-sizing: border-box;
+  height: 100%;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: var(--bg);
+}
+*, *::before, *::after { box-sizing: inherit; }
+
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 18%, #ffe3ea 0 9vmin, transparent 9.2vmin),
+    radial-gradient(circle at 88% 82%, #d4f3f1 0 12vmin, transparent 12.2vmin),
+    radial-gradient(circle at 92% 10%, #d7f5e7 0 6vmin, transparent 6.2vmin),
+    var(--bg);
+  color: var(--ink);
+  font-family: var(--font-display);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 4vmin, 44px);
+  height: 100%;
+  padding: 16px;
+}
+
+/* Too many games for one small screen: scroll, with room kept clear for the arrow button */
+.scrolls .stage {
+  justify-content: flex-start;
+  height: calc(100% - 76px);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.scrolls .stage::-webkit-scrollbar { display: none; }
+.scrolls .game, .scrolls h1 { flex: none; }
+#more { display: none; }
+.scrolls #more {
+  position: absolute;
+  left: 50%;
+  bottom: 9px;
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 58px;
+  margin-left: -66px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #ff6b9a;
+  box-shadow: 0 5px 0 #cf3f70;
+  cursor: pointer;
+}
+#more svg { width: 38px; height: 38px; animation: nudge 1.1s ease-in-out infinite; }
+#more.up svg { rotate: 180deg; }
+#more:active { transform: translateY(3px); }
+#more:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+@keyframes nudge { 50% { transform: translateY(14%); } }
+@media (orientation: landscape) {
+  .scrolls .stage { height: 100%; width: calc(100% - 76px); }
+  .scrolls #more { left: auto; right: 9px; bottom: 50%; width: 58px; height: 132px; margin: 0 0 -66px; }
+}
+
+h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(28px, 6vmin, 60px);
+  line-height: 1;
+  letter-spacing: .01em;
+}
+h1 span { display: inline-block; animation: wave 2.4s ease-in-out infinite; }
+h1 span:nth-child(2) { animation-delay: .15s; }
+h1 span:nth-child(3) { animation-delay: .3s; }
+
+.games {
+  --g: clamp(14px, 3.5vmin, 40px);
+  --card: min(15.5vw, 31vh, 250px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--g);
+  align-items: flex-start;
+  align-content: center;
+  justify-content: center;
+  max-width: calc(var(--card) * 5 + var(--g) * 4 + 1px); /* at most five in a row */
+}
+
+/* A big wooden toy block that is also a link */
+.game {
+  --rim: #ff7a9c;
+  --rim-dark: #d94a70;
+  --tint: #ffe3ea;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+  width: var(--card);
+  height: var(--card-h, calc(var(--card) * 1.08));
+  padding: calc(var(--card) * .08);
+  border-radius: 14%;
+  background: var(--rim);
+  box-shadow: 0 calc(var(--card) * .035) 0 var(--rim-dark), 0 calc(var(--card) * .06) calc(var(--card) * .08) rgba(45, 36, 64, .18);
+  color: var(--ink);
+  text-decoration: none;
+  animation: pop .6s cubic-bezier(.3, 1.6, .5, 1) both;
+  animation-delay: calc(var(--i) * .06s);
+  transition: transform .15s ease;
+}
+.game::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 10%;
+  background: var(--face);
+  box-shadow: inset 0 0 0 calc(var(--card) * .012) color-mix(in srgb, var(--rim) 45%, transparent);
+}
+.game > * { position: relative; }
+.game.dino { --rim: #4ccb94; --rim-dark: #229c68; --tint: #d7f5e7; }
+.game.ocean { --rim: #3cc4b8; --rim-dark: #1f9488; --tint: #d4f3f1; }
+.game.color { --rim: #ffa94d; --rim-dark: #e07b12; --tint: #fdeedd; }
+.game.spell { --rim: #6c8cff; --rim-dark: #3b55c9; --tint: #e8f1ff; }
+.game.bubbles { --rim: #4aa8e8; --rim-dark: #2479b8; --tint: #d9f2ff; }
+.game.hide { --rim: #a07cf0; --rim-dark: #7350c9; --tint: #efe6ff; }
+.game.trace { --rim: #e86fd8; --rim-dark: #b043a3; --tint: #fbe3f7; }
+/* Pop It: a rainbow rim, like the toy */
+.game.pop { --rim: #a77bf3; --rim-dark: #7a4fcc; --tint: #f3ecff; background: linear-gradient(135deg, #ff5a5f, #ff9f43 22%, #ffd43b 40%, #51cf66 58%, #4aa8e8 76%, #a77bf3); }
+.pic-svg svg { width: 74%; height: 74%; overflow: visible; }
+.game.pop .name { white-space: nowrap; }
+.game.puzzle { --rim: #3cbf8f; --rim-dark: #22926a; --tint: #dff7ee; }
+
+.pic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--card) * var(--pic, .5));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--tint);
+  font: calc(var(--card) * var(--pic, .5) * .64)/1 var(--font-emoji);
+  animation: bob 3s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1s);
+}
+.name {
+  font-weight: 700;
+  font-size: max(11px, calc(var(--card) * .112));
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.game:hover { transform: translateY(-3%) rotate(-1.5deg); }
+.game:active, .game.go { transform: translateY(2%) scale(.96); }
+.game.go .pic { animation: jump .5s ease both; }
+.game:focus-visible { outline: 4px solid var(--ink); outline-offset: 6px; }
+
+@keyframes pop { from { transform: scale(.4) translateY(30%); opacity: 0; } }
+@keyframes bob { 50% { transform: translateY(-5%) rotate(-4deg); } }
+@keyframes jump { 40% { transform: translateY(-14%) scale(1.08); } }
+@keyframes wave { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-14%) rotate(-6deg); } }
+
+/* Tall screens (phones held upright, tablets in portrait): three buttons per row */
+@media (orientation: portrait) {
+  .games { --g: clamp(10px, 3vw, 26px); --card: min(28.5vw, 17vh, 230px); max-width: calc(var(--card) * 3 + var(--g) * 2 + 1px); }
+  @supports (height: 1svh) { .games { --card: min(28.5vw, 17svh, 230px); } }
+  .name { font-size: max(11px, calc(var(--card) * .12)); }
+}
+@media (orientation: portrait) and (max-height: 640px) {
+  h1 { display: none; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  h1 { display: none; }
+  .games { --card: min(15.5vw, 38vh, 250px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game, .pic, h1 span, .game.go .pic, #more svg { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <h1 aria-label="Let's play!"><span>Let's</span> <span>play</span><span>!</span></h1>
+  <nav class="games" aria-label="Games" style="--g: 28px; --card: 168px; --card-h: 207px; --pic: 0.574; max-width: 2521px;">
+    <a class="game apple" href="https://grabe.com/apple/" style="--i:0" aria-keyshortcuts="1 A" data-say="A is for Apple!">
+      <span class="pic" aria-hidden="true">🍎</span>
+      <span class="name">A is for Apple</span>
+    </a>
+    <a class="game dino" href="https://grabe.com/dino/" style="--i:1" aria-keyshortcuts="2 D" data-say="Dinosaurs!">
+      <span class="pic" aria-hidden="true">🦖</span>
+      <span class="name">Dino ABC</span>
+    </a>
+    <a class="game ocean" href="https://grabe.com/ocean/" style="--i:2" aria-keyshortcuts="3 O" data-say="Ocean!">
+      <span class="pic" aria-hidden="true">🐙</span>
+      <span class="name">Ocean ABC</span>
+    </a>
+    <a class="game color" href="https://grabe.com/color/" style="--i:3" aria-keyshortcuts="4 C" data-say="Let's color!">
+      <span class="pic" aria-hidden="true">🎨</span>
+      <span class="name">Coloring</span>
+    </a>
+    <a class="game spell" href="https://grabe.com/spell/" style="--i:4" aria-keyshortcuts="5 S" data-say="Let's spell!">
+      <span class="pic" aria-hidden="true">🔤</span>
+      <span class="name">Spelling</span>
+    </a>
+    <a class="game bubbles" href="https://grabe.com/bubbles/" style="--i:5" aria-keyshortcuts="6 B" data-say="Bubbles!">
+      <span class="pic" aria-hidden="true">🫧</span>
+      <span class="name">Bubble Pop</span>
+    </a>
+    <a class="game hide" href="https://grabe.com/hide/" style="--i:6" aria-keyshortcuts="7 H" data-say="Hide and seek!">
+      <span class="pic" aria-hidden="true">🙈</span>
+      <span class="name">Hide and Seek</span>
+    </a>
+    <a class="game trace" href="https://grabe.com/trace/" style="--i:7" aria-keyshortcuts="8 T" data-say="Let's trace!">
+      <span class="pic" aria-hidden="true">✏️</span>
+      <span class="name">Tracing</span>
+    </a>
+    <a class="game pop" href="https://grabe.com/pop/" style="--i:8" aria-keyshortcuts="9 P" data-say="Pop it!">
+      <span class="pic pic-svg" aria-hidden="true"><svg aria-hidden="true" viewBox="-3.00 -1.00 106.00 102.00"><defs><clippath id="ppc"><path d="M50 95C24 76 3 58 3 34 3 17 15 5 30 5c9 0 16 5 20 13 4-8 11-13 20-13 15 0 27 12 27 29 0 24-21 42-47 61Z"></path></clippath><mask id="ppm" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><path d="M50 95C24 76 3 58 3 34 3 17 15 5 30 5c9 0 16 5 20 13 4-8 11-13 20-13 15 0 27 12 27 29 0 24-21 42-47 61Z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"></path></mask></defs><path d="M50 95C24 76 3 58 3 34 3 17 15 5 30 5c9 0 16 5 20 13 4-8 11-13 20-13 15 0 27 12 27 29 0 24-21 42-47 61Z" transform="translate(0 3.5)" fill="#2d2440" opacity=".14" stroke="#2d2440" stroke-width="7" stroke-linejoin="round"></path><g mask="url(#ppm)"><rect x="-20" y="-20.00" width="140" height="40.30" fill="#c9373c"></rect><rect x="-20" y="20.00" width="140" height="15.30" fill="#d06d10"></rect><rect x="-20" y="35.00" width="140" height="15.30" fill="#cfa000"></rect><rect x="-20" y="50.00" width="140" height="15.30" fill="#2b9a43"></rect><rect x="-20" y="65.00" width="140" height="15.30" fill="#2479b8"></rect><rect x="-20" y="80.00" width="140" height="40.30" fill="#7a4fcc"></rect></g><g clip-path="url(#ppc)"><rect x="-20" y="-20.00" width="140" height="40.30" fill="#ff5a5f"></rect><rect x="-20" y="20.00" width="140" height="15.30" fill="#ff9f43"></rect><rect x="-20" y="35.00" width="140" height="15.30" fill="#ffd43b"></rect><rect x="-20" y="50.00" width="140" height="15.30" fill="#51cf66"></rect><rect x="-20" y="65.00" width="140" height="15.30" fill="#4aa8e8"></rect><rect x="-20" y="80.00" width="140" height="40.30" fill="#a77bf3"></rect><rect x="-20" y="-20" width="140" height="30.25" fill="#fff" opacity=".18"></rect></g><g><circle cx="29.80" cy="12.50" r="6.00" fill="#ff7b7f" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="70.20" cy="12.50" r="6.00" fill="#ff7b7f" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="12.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="27.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="42.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="57.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="72.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="87.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="12.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="27.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="42.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="57.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="72.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="87.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="20.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="35.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="50.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="65.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="80.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="35.00" cy="72.50" r="6.00" fill="#6fbcf0" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="50.00" cy="72.50" r="6.00" fill="#6fbcf0" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="65.00" cy="72.50" r="6.00" fill="#6fbcf0" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g></svg></span>
+      <span class="name">Pop It</span>
+    </a>
+    <a class="game puzzle" href="https://grabe.com/puzzle/" style="--i:9" aria-keyshortcuts="0 U" data-say="Pop puzzle!">
+      <span class="pic pic-svg" aria-hidden="true"><svg aria-hidden="true" viewBox="-12 -16 124 124"><path d="M50 95C24 76 3 58 3 34 3 17 15 5 30 5c9 0 16 5 20 13 4-8 11-13 20-13 15 0 27 12 27 29 0 24-21 42-47 61Z" fill="#fff" fill-opacity=".7" stroke="#3cbf8f" stroke-width="2" stroke-dasharray="4 3.5"></path><g transform="translate(-6 -12) rotate(-6 50 16)"><clippath id="pzc0"><rect x="-30" y="-3" width="160" height="38"></rect></clippath><g clip-path="url(#pzc0)"><defs><clippath id="pz0c"><path d="M50 95C24 76 3 58 3 34 3 17 15 5 30 5c9 0 16 5 20 13 4-8 11-13 20-13 15 0 27 12 27 29 0 24-21 42-47 61Z"></path></clippath><mask id="pz0m" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><path d="M50 95C24 76 3 58 3 34 3 17 15 5 30 5c9 0 16 5 20 13 4-8 11-13 20-13 15 0 27 12 27 29 0 24-21 42-47 61Z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"></path></mask></defs><g mask="url(#pz0m)"><rect x="-20" y="-20.00" width="140" height="40.30" fill="#c9373c"></rect><rect x="-20" y="20.00" width="140" height="15.30" fill="#d06d10"></rect><rect x="-20" y="35.00" width="140" height="15.30" fill="#cfa000"></rect><rect x="-20" y="50.00" width="140" height="15.30" fill="#2b9a43"></rect><rect x="-20" y="65.00" width="140" height="15.30" fill="#2479b8"></rect><rect x="-20" y="80.00" width="140" height="40.30" fill="#7a4fcc"></rect></g><g clip-path="url(#pz0c)"><rect x="-20" y="-20.00" width="140" height="40.30" fill="#ff5a5f"></rect><rect x="-20" y="20.00" width="140" height="15.30" fill="#ff9f43"></rect><rect x="-20" y="35.00" width="140" height="15.30" fill="#ffd43b"></rect><rect x="-20" y="50.00" width="140" height="15.30" fill="#51cf66"></rect><rect x="-20" y="65.00" width="140" height="15.30" fill="#4aa8e8"></rect><rect x="-20" y="80.00" width="140" height="40.30" fill="#a77bf3"></rect><rect x="-20" y="-20" width="140" height="30.25" fill="#fff" opacity=".18"></rect></g><g><circle cx="29.80" cy="12.50" r="6.00" fill="#ff7b7f" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="70.20" cy="12.50" r="6.00" fill="#ff7b7f" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="12.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="27.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="42.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="57.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="72.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="87.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="12.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="27.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="42.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="57.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="72.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="87.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="20.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="35.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="50.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="65.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="80.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="35.00" cy="72.50" r="6.00" fill="#6fbcf0" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="50.00" cy="72.50" r="6.00" fill="#6fbcf0" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="65.00" cy="72.50" r="6.00" fill="#6fbcf0" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g></g></g><g transform="translate(12 0) rotate(5 50 50)"><clippath id="pzc1"><rect x="-30" y="35" width="160" height="30"></rect></clippath><g clip-path="url(#pzc1)"><defs><clippath id="pz1c"><path d="M50 95C24 76 3 58 3 34 3 17 15 5 30 5c9 0 16 5 20 13 4-8 11-13 20-13 15 0 27 12 27 29 0 24-21 42-47 61Z"></path></clippath><mask id="pz1m" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><path d="M50 95C24 76 3 58 3 34 3 17 15 5 30 5c9 0 16 5 20 13 4-8 11-13 20-13 15 0 27 12 27 29 0 24-21 42-47 61Z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"></path></mask></defs><g mask="url(#pz1m)"><rect x="-20" y="-20.00" width="140" height="40.30" fill="#c9373c"></rect><rect x="-20" y="20.00" width="140" height="15.30" fill="#d06d10"></rect><rect x="-20" y="35.00" width="140" height="15.30" fill="#cfa000"></rect><rect x="-20" y="50.00" width="140" height="15.30" fill="#2b9a43"></rect><rect x="-20" y="65.00" width="140" height="15.30" fill="#2479b8"></rect><rect x="-20" y="80.00" width="140" height="40.30" fill="#7a4fcc"></rect></g><g clip-path="url(#pz1c)"><rect x="-20" y="-20.00" width="140" height="40.30" fill="#ff5a5f"></rect><rect x="-20" y="20.00" width="140" height="15.30" fill="#ff9f43"></rect><rect x="-20" y="35.00" width="140" height="15.30" fill="#ffd43b"></rect><rect x="-20" y="50.00" width="140" height="15.30" fill="#51cf66"></rect><rect x="-20" y="65.00" width="140" height="15.30" fill="#4aa8e8"></rect><rect x="-20" y="80.00" width="140" height="40.30" fill="#a77bf3"></rect><rect x="-20" y="-20" width="140" height="30.25" fill="#fff" opacity=".18"></rect></g><g><circle cx="29.80" cy="12.50" r="6.00" fill="#ff7b7f" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="70.20" cy="12.50" r="6.00" fill="#ff7b7f" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="12.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="27.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="42.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="57.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="72.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="87.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="12.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="27.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="42.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="57.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="72.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="87.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="20.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="35.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="50.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="65.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="80.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="35.00" cy="72.50" r="6.00" fill="#6fbcf0" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="50.00" cy="72.50" r="6.00" fill="#6fbcf0" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="65.00" cy="72.50" r="6.00" fill="#6fbcf0" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g></g></g><g transform="translate(0 4) rotate(0 50 85)"><clippath id="pzc2"><rect x="-30" y="65" width="160" height="40"></rect></clippath><g clip-path="url(#pzc2)"><defs><clippath id="pz2c"><path d="M50 95C24 76 3 58 3 34 3 17 15 5 30 5c9 0 16 5 20 13 4-8 11-13 20-13 15 0 27 12 27 29 0 24-21 42-47 61Z"></path></clippath><mask id="pz2m" maskUnits="userSpaceOnUse" x="-20" y="-20" width="140" height="140"><path d="M50 95C24 76 3 58 3 34 3 17 15 5 30 5c9 0 16 5 20 13 4-8 11-13 20-13 15 0 27 12 27 29 0 24-21 42-47 61Z" fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round"></path></mask></defs><g mask="url(#pz2m)"><rect x="-20" y="-20.00" width="140" height="40.30" fill="#c9373c"></rect><rect x="-20" y="20.00" width="140" height="15.30" fill="#d06d10"></rect><rect x="-20" y="35.00" width="140" height="15.30" fill="#cfa000"></rect><rect x="-20" y="50.00" width="140" height="15.30" fill="#2b9a43"></rect><rect x="-20" y="65.00" width="140" height="15.30" fill="#2479b8"></rect><rect x="-20" y="80.00" width="140" height="40.30" fill="#7a4fcc"></rect></g><g clip-path="url(#pz2c)"><rect x="-20" y="-20.00" width="140" height="40.30" fill="#ff5a5f"></rect><rect x="-20" y="20.00" width="140" height="15.30" fill="#ff9f43"></rect><rect x="-20" y="35.00" width="140" height="15.30" fill="#ffd43b"></rect><rect x="-20" y="50.00" width="140" height="15.30" fill="#51cf66"></rect><rect x="-20" y="65.00" width="140" height="15.30" fill="#4aa8e8"></rect><rect x="-20" y="80.00" width="140" height="40.30" fill="#a77bf3"></rect><rect x="-20" y="-20" width="140" height="30.25" fill="#fff" opacity=".18"></rect></g><g><circle cx="29.80" cy="12.50" r="6.00" fill="#ff7b7f" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="70.20" cy="12.50" r="6.00" fill="#ff7b7f" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="12.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="27.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="42.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="57.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="72.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="87.50" cy="27.50" r="6.00" fill="#ffb46b" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="12.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="27.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="42.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="57.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="72.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="87.50" cy="42.50" r="6.00" fill="#ffe066" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="20.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="35.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="50.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="65.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="80.00" cy="57.50" r="6.00" fill="#74db86" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="35.00" cy="72.50" r="6.00" fill="#6fbcf0" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="50.00" cy="72.50" r="6.00" fill="#6fbcf0" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g><g><circle cx="65.00" cy="72.50" r="6.00" fill="#6fbcf0" stroke="rgba(255,255,255,.55)" stroke-width="1.2"></circle></g></g></g></svg></span>
+      <span class="name">Pop Puzzle</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/feed/" style="--i:10; --rim:#ef4b6a; --rim-dark:#b92a47; --tint:#ffe3e8" aria-keyshortcuts="F" data-say="Feed the animals!">
+      <span class="pic" aria-hidden="true">🍓</span>
+      <span class="name">Feed the Animals</span>
+    </a>
+
+    <!-- Every game owns one block below and touches nothing else on this page: colours go in the
+         style, shortcut keys in aria-keyshortcuts. Replace your own slot comment with your button. -->
+
+    <a class="game" href="https://grabe.com/band/" style="--i:11; --rim:#ff8a5c; --rim-dark:#d95f30; --tint:#ffe9df" aria-keyshortcuts="M" data-say="Animal band!">
+      <span class="pic pic-svg" aria-hidden="true"><svg aria-hidden="true" viewBox="440 58 460 460" style="width:100%;height:100%;overflow:hidden;border-radius:50%"><g><g stroke="#2d2440" stroke-width="9" stroke-linejoin="round"><path fill="#58b86a" d="M282 420h44v100q0 12-12 12h-20q-12 0-12-12z"></path><path fill="#58b86a" d="M452 420h44v100q0 12-12 12h-20q-12 0-12-12z"></path><path fill="#7ed957" d="M436 372c34-60 66-136 80-206h58c-6 86-36 172-80 252z"></path><path fill="#7ed957" d="M505 160c-5-40 25-60 60-56 20-8 45-4 55 8 30 4 48 24 42 44-6 20-42 28-82 26-35 0-68-2-75-22z"></path><path fill="#7ed957" d="M262 398c-70 10-122 40-192 72-10 6-4 18 8 14 72-14 142-24 202-34z"></path><ellipse fill="#7ed957" cx="380" cy="410" rx="136" ry="82"></ellipse><path fill="#7ed957" d="M300 446h50v90q0 12-12 12h-26q-12 0-12-12z"></path><path fill="#7ed957" d="M440 446h50v90q0 12-12 12h-26q-12 0-12-12z"></path><path fill="none" stroke="#2d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M314 548v-10M325 548v-10M336 548v-10M454 548v-10M465 548v-10M476 548v-10"></path><circle fill="#4fae4a" cx="342" cy="368" r="17"></circle><circle fill="#4fae4a" cx="396" cy="352" r="12"></circle><circle fill="#4fae4a" cx="296" cy="398" r="12"></circle><circle fill="#4fae4a" cx="430" cy="384" r="10"></circle><ellipse fill="#ff8fab" cx="594" cy="160" rx="13" ry="8"></ellipse><ellipse fill="#2d2440" stroke="none" cx="604" cy="132" rx="10" ry="12"></ellipse><circle fill="#fff" stroke="none" cx="608" cy="127" r="4"></circle><path fill="none" stroke="#2d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M622 160q12 8 24-4"></path><circle fill="#2d2440" stroke="none" cx="650" cy="134" r="2.6"></circle></g></g><g><path d="M648 172L684 160" stroke="#2d2440" stroke-width="26" stroke-linecap="round"></path><path d="M690 164q20 0 22 32l10 170q2 60 50 60q46 0 46 -58" fill="none" stroke="#2d2440" stroke-width="52" stroke-linecap="butt" stroke-linejoin="round"></path><circle cx="690" cy="164" r="21.500" fill="#ffd43b" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"></circle><path stroke="#2d2440" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="#ffd43b" d="M796.5 374c-4 -34 -22 -52 -40 -68h124c-18 16 -36 36 -40.5 68z"></path><path d="M690 164q20 0 22 32l10 170q2 60 50 60q46 0 46 -58v-22" fill="none" stroke="#ffd43b" stroke-width="34"></path><path d="M650 171L676 163" stroke="#8b88a6" stroke-width="10" stroke-linecap="round"></path><ellipse stroke="#2d2440" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="#e89f12" cx="818" cy="306" rx="62" ry="16"></ellipse><g fill="#fff6dc" stroke="#2d2440" stroke-width="6"><circle cx="714" cy="226" r="12"></circle><circle cx="717" cy="268" r="12"></circle><circle cx="720" cy="310" r="12"></circle><circle cx="723" cy="352" r="12"></circle></g></g></svg></span>
+      <span class="name">Animal Band</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/eggs/" style="--i:12; --rim:#8fc93a; --rim-dark:#659a18; --tint:#eef8d8" aria-keyshortcuts="E" data-say="Dino eggs!">
+      <span class="pic pic-svg" aria-hidden="true"><svg aria-hidden="true" viewBox="-4 6 208 222"><defs><clippath id="ege"><path d="M100 28C148 28 176 100 176 146C176 194 144 222 100 222C56 222 24 194 24 146C24 100 52 28 100 28Z"></path></clippath><clippath id="egb"><path d="M-10 260V140H20L42 128 62 150 82 130 100 152 118 130 138 150 158 128 180 140H210V260Z"></path></clippath></defs><g><path d="M26 138q74-26 148 0l-4 40H30z" fill="#f0d9a6"></path><path fill="none" stroke="#2d2440" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M26 140q74-26 148 0"></path></g><g><path stroke="#2d2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#ffab4c" d="M56 200V140q0-36 44-36t44 36v60z"></path><path stroke="#2d2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#b48cf2" d="M100 22a17 17 0 0 1 30 7a17 17 0 0 1 24 21a17 17 0 0 1 9 30a17 17 0 0 1-9 30a17 17 0 0 1-24 18H70a17 17 0 0 1-24-18a17 17 0 0 1-9-30a17 17 0 0 1 9-30a17 17 0 0 1 24-21a17 17 0 0 1 30-7z"></path><g fill="#ffd84d" stroke="#2d2440" stroke-width="3"><circle cx="100" cy="37" r="6"></circle><circle cx="54" cy="66" r="6"></circle><circle cx="146" cy="66" r="6"></circle><circle cx="52" cy="98" r="5"></circle><circle cx="148" cy="98" r="5"></circle></g><path stroke="#2d2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#ffab4c" d="M100 50c30 0 46 20 46 42 0 26-22 42-46 42s-46-16-46-42c0-22 16-42 46-42z"></path><g stroke="#2d2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#fff6dc"><path d="M66 66C62 50 64 36 70 24c8 10 14 22 14 32z"></path><path d="M134 66c4-16 2-30-4-42-8 10-14 22-14 32z"></path><path d="M92 98q2-14 8-20 6 6 8 20z"></path></g><g fill="#ff8fab"><ellipse cx="62" cy="103" rx="8" ry="5"></ellipse><ellipse cx="138" cy="103" rx="8" ry="5"></ellipse></g><g><g fill="#2d2440"><ellipse cx="74" cy="88" rx="8.5" ry="10.5"></ellipse><ellipse cx="126" cy="88" rx="8.5" ry="10.5"></ellipse></g><g fill="#fff"><circle cx="77" cy="84" r="3.5"></circle><circle cx="129" cy="84" r="3.5"></circle></g></g><path fill="none" stroke="#2d2440" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M91 112q9 8 18 0"></path></g><g><g clip-path="url(#egb)"><g clip-path="url(#ege)"><path d="M100 28C148 28 176 100 176 146C176 194 144 222 100 222C56 222 24 194 24 146C24 100 52 28 100 28Z" fill="#fff3d6"></path><g fill="#ffb86b"><circle cx="72" cy="78" r="13"></circle><circle cx="126" cy="66" r="9"></circle><circle cx="142" cy="112" r="15"></circle><circle cx="96" cy="118" r="10"></circle><circle cx="44" cy="136" r="12"></circle><circle cx="72" cy="176" r="15"></circle><circle cx="122" cy="168" r="12"></circle><circle cx="160" cy="172" r="12"></circle><circle cx="100" cy="212" r="10"></circle></g><path d="M190 60c10 90-40 160-140 158 40 30 150 20 150-70z" fill="#f0d9a6" opacity=".6"></path></g><path d="M100 28C148 28 176 100 176 146C176 194 144 222 100 222C56 222 24 194 24 146C24 100 52 28 100 28Z" fill="none" stroke="#2d2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path></g><path fill="none" stroke="#2d2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M24 138 42 128 62 150 82 130 100 152 118 130 138 150 158 128 176 138"></path></g></svg></span>
+      <span class="name">Dino Egg Match</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/bath/" style="--i:13; --rim:#5cc8e8; --rim-dark:#2c98ba; --tint:#def5fc" aria-keyshortcuts="W" data-say="Bath time!">
+      <span class="pic" aria-hidden="true">🛁</span>
+      <span class="name">Bath Time</span>
+    </a>
+
+    <a class="game shadow" href="https://grabe.com/shadow/" style="--i:14; --rim:#7a86b8; --rim-dark:#535f92; --tint:#fff0b8" aria-keyshortcuts="K" data-say="Shadow match!">
+      <span class="pic pic-svg" aria-hidden="true"><svg viewBox="0 0 740 620" aria-hidden="true"><g transform="translate(420 215) scale(1) translate(-366 -396)"><g stroke="#57477a" stroke-width="9" stroke-linejoin="round"><path fill="#57477a" d="M252 381 231 365 201 374 208 405 232 415z"></path><path fill="#57477a" d="M289 342 272 312 233 305 227 344 249 370z"></path><path fill="#57477a" d="M348 321 345 280 307 253 281 291 293 331z"></path><path fill="#57477a" d="M417 323 429 283 403 245 365 272 362 313z"></path><path fill="#57477a" d="M476 349 497 322 488 284 450 293 435 323z"></path><path fill="#57477a" d="M520 393 543 381 547 349 517 343 497 360z"></path><path fill="#57477a" d="M96 404 76 360l40 34z"></path><path fill="#57477a" d="M132 412l-8-50 32 42z"></path><path fill="#57477a" d="M262 430h44v96q0 12-12 12h-20q-12 0-12-12z"></path><path fill="#57477a" d="M488 430h44v96q0 12-12 12h-20q-12 0-12-12z"></path><path fill="#57477a" d="M232 418c-60 0-110-8-162-24-12-4-16 12-4 18 54 28 114 42 176 46z"></path><path fill="#57477a" d="M520 398c40 0 70 10 92 22l-12 36c-20-4-40-6-70-4z"></path><path fill="#57477a" d="M210 460c-10-130 120-160 210-145 80 15 140 65 140 145z"></path><path fill="#57477a" d="M585 405c25-15 65-10 83 10 12 15 0 35-20 37-28 4-53-2-63-12-10-10-10-25 0-35z"></path><path fill="#57477a" d="M282 446h52v90q0 12-12 12h-28q-12 0-12-12z"></path><path fill="#57477a" d="M470 446h52v90q0 12-12 12h-28q-12 0-12-12z"></path><path fill="none" stroke="#57477a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M296 548v-10M308 548v-10M320 548v-10M484 548v-10M496 548v-10M508 548v-10"></path><circle fill="#57477a" cx="330" cy="380" r="15"></circle><circle fill="#57477a" cx="400" cy="360" r="11"></circle><circle fill="#57477a" cx="460" cy="400" r="13"></circle><circle fill="#57477a" cx="270" cy="420" r="10"></circle><ellipse fill="#57477a" cx="630" cy="438" rx="10" ry="6"></ellipse><ellipse fill="#57477a" stroke="none" cx="628" cy="418" rx="7" ry="9"></ellipse><circle fill="#57477a" stroke="none" cx="631" cy="414" r="3"></circle><path fill="none" stroke="#57477a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M646 440q8 6 16-2"></path><circle fill="#57477a" stroke="none" cx="662" cy="420" r="2.2"></circle></g></g><g transform="translate(330 400) scale(1) translate(-366 -396)"><g stroke="#2d2440" stroke-width="9" stroke-linejoin="round"><path fill="#ffb3c4" d="M252 381 231 365 201 374 208 405 232 415z"></path><path fill="#ff7a9c" d="M289 342 272 312 233 305 227 344 249 370z"></path><path fill="#ffb3c4" d="M348 321 345 280 307 253 281 291 293 331z"></path><path fill="#ff7a9c" d="M417 323 429 283 403 245 365 272 362 313z"></path><path fill="#ffb3c4" d="M476 349 497 322 488 284 450 293 435 323z"></path><path fill="#ff7a9c" d="M520 393 543 381 547 349 517 343 497 360z"></path><path fill="#fff6dc" d="M96 404 76 360l40 34z"></path><path fill="#fff6dc" d="M132 412l-8-50 32 42z"></path><path fill="#5f9ae6" d="M262 430h44v96q0 12-12 12h-20q-12 0-12-12z"></path><path fill="#5f9ae6" d="M488 430h44v96q0 12-12 12h-20q-12 0-12-12z"></path><path fill="#7fb7ff" d="M232 418c-60 0-110-8-162-24-12-4-16 12-4 18 54 28 114 42 176 46z"></path><path fill="#7fb7ff" d="M520 398c40 0 70 10 92 22l-12 36c-20-4-40-6-70-4z"></path><path fill="#7fb7ff" d="M210 460c-10-130 120-160 210-145 80 15 140 65 140 145z"></path><path fill="#7fb7ff" d="M585 405c25-15 65-10 83 10 12 15 0 35-20 37-28 4-53-2-63-12-10-10-10-25 0-35z"></path><path fill="#7fb7ff" d="M282 446h52v90q0 12-12 12h-28q-12 0-12-12z"></path><path fill="#7fb7ff" d="M470 446h52v90q0 12-12 12h-28q-12 0-12-12z"></path><path fill="none" stroke="#2d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M296 548v-10M308 548v-10M320 548v-10M484 548v-10M496 548v-10M508 548v-10"></path><circle fill="#4f8ee8" cx="330" cy="380" r="15"></circle><circle fill="#4f8ee8" cx="400" cy="360" r="11"></circle><circle fill="#4f8ee8" cx="460" cy="400" r="13"></circle><circle fill="#4f8ee8" cx="270" cy="420" r="10"></circle><ellipse fill="#ff8fab" cx="630" cy="438" rx="10" ry="6"></ellipse><ellipse fill="#2d2440" stroke="none" cx="628" cy="418" rx="7" ry="9"></ellipse><circle fill="#fff" stroke="none" cx="631" cy="414" r="3"></circle><path fill="none" stroke="#2d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M646 440q8 6 16-2"></path><circle fill="#2d2440" stroke="none" cx="662" cy="420" r="2.2"></circle></g></g></svg></span>
+      <span class="name">Shadow Match</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/train/" style="--i:15; --rim:#f0605a; --rim-dark:#bf3a35; --tint:#ffe2e0" aria-keyshortcuts="R" data-say="Animal train! Choo choo!">
+      <span class="pic pic-svg" aria-hidden="true"><svg aria-hidden="true" viewBox="0 6 262 218"><g stroke="#2d2440" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><path d="M176 82 168 30h52l-8 52z" fill="#5b5378"></path><path d="M160 14h68v20h-68z" fill="#ffd43b"></path><path d="M118 84q0-26 20-26t20 26z" fill="#ffd43b"></path><path d="M228 150l28 42h-44z" fill="#ffd43b"></path><path d="M92 80h116q34 0 34 38v46H92z" fill="#34c3b4"></path><path d="M100 92h84" stroke="#a6efe6" stroke-width="7"></path><path d="M16 40h84v138H16z" fill="#28a597"></path><path d="M30 60h56v44H30z" fill="#d9f5ff"></path><path d="M4 22h108v20H4z" fill="#ff7a9c"></path><path d="M12 158h226v24H12z" fill="#5b5378"></path><g stroke="none"><g><ellipse cx="172" cy="116" rx="9" ry="11" fill="#2d2440"></ellipse><circle cx="175" cy="112" r="3.6" fill="#fff"></circle><ellipse cx="218" cy="116" rx="9" ry="11" fill="#2d2440"></ellipse><circle cx="221" cy="112" r="3.6" fill="#fff"></circle></g><ellipse cx="156" cy="134" rx="10" ry="6.5" fill="#ff8fab"></ellipse><ellipse cx="232" cy="134" rx="8" ry="6.5" fill="#ff8fab"></ellipse></g><path d="M184 132q11 12 22 0" fill="none" stroke-width="5.5"></path></g><g><circle cx="56" cy="184" r="36" fill="#6b6385" stroke="#2d2440" stroke-width="6"></circle><path d="M20 184h72M56 148v72" stroke="#2d2440" stroke-width="5"></path><circle cx="56" cy="184" r="11.5" fill="#ffd43b" stroke="#2d2440" stroke-width="4"></circle></g><g><circle cx="136" cy="194" r="26" fill="#6b6385" stroke="#2d2440" stroke-width="6"></circle><path d="M110 194h52M136 168v52" stroke="#2d2440" stroke-width="5"></path><circle cx="136" cy="194" r="8.3" fill="#ffd43b" stroke="#2d2440" stroke-width="4"></circle></g><g><circle cx="198" cy="194" r="26" fill="#6b6385" stroke="#2d2440" stroke-width="6"></circle><path d="M172 194h52M198 168v52" stroke="#2d2440" stroke-width="5"></path><circle cx="198" cy="194" r="8.3" fill="#ffd43b" stroke="#2d2440" stroke-width="4"></circle></g></svg></span>
+      <span class="name">Animal Train</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/garden/" style="--i:16; --rim:#5bbf5a; --rim-dark:#36913a; --tint:#e1f6df" aria-keyshortcuts="G" data-say="Let's grow a garden!">
+      <span class="pic" aria-hidden="true">🌻</span>
+      <span class="name">Grow a Garden</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/feelings/" style="--i:17; --rim:#ffc53d; --rim-dark:#d99a0b; --tint:#fff4d0" aria-keyshortcuts="L" data-say="How do they feel?">
+      <span class="pic" aria-hidden="true">🤗</span>
+      <span class="name">How Do They Feel?</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/build/" style="--i:18; --rim:#2fb5a0; --rim-dark:#178573; --tint:#d8f5ef" aria-keyshortcuts="J" data-say="Build a dino!">
+      <span class="pic pic-svg" aria-hidden="true"><svg viewBox="72 200 590 360" style="width:94%" aria-hidden="true"><g stroke="#2d2440" stroke-width="9" stroke-linejoin="round"><g transform="translate(241.6 377.7) rotate(-64.9)"><path fill="#ff7b7f" transform="rotate(-14)" d="M0 14C-30-10-26-44 0-56C26-44 30-10 0 14z"></path></g><g transform="translate(257.9 355.4) rotate(-44.4)"><path fill="#ffb04d" transform="rotate(-14)" d="M0 14C-30-10-26-52 0-68C26-52 30-10 0 14z"></path></g><g transform="translate(283.6 336.6) rotate(-28.8)"><path fill="#ffe04d" transform="rotate(-14)" d="M0 14C-30-10-26-60 0-80C26-60 30-10 0 14z"></path></g><g transform="translate(316.9 322.9) rotate(-16.6)"><path fill="#74db86" transform="rotate(-14)" d="M0 14C-30-10-26-66 0-88C26-66 30-10 0 14z"></path></g><g transform="translate(355.0 315.3) rotate(-6.2)"><path fill="#6fbcf0" transform="rotate(-14)" d="M0 14C-30-10-26-70 0-92C26-70 30-10 0 14z"></path></g><g transform="translate(395.1 314.5) rotate(3.7)"><path fill="#b48cf2" transform="rotate(-14)" d="M0 14C-30-10-26-66 0-88C26-66 30-10 0 14z"></path></g><g transform="translate(433.9 320.4) rotate(13.9)"><path fill="#ff7b7f" transform="rotate(-14)" d="M0 14C-30-10-26-60 0-78C26-60 30-10 0 14z"></path></g><g transform="translate(468.7 332.7) rotate(25.5)"><path fill="#ffb04d" transform="rotate(-14)" d="M0 14C-30-10-26-52 0-66C26-52 30-10 0 14z"></path></g><g transform="translate(493.5 347.8) rotate(38.0)"><path fill="#ffe04d" transform="rotate(-14)" d="M0 14C-30-10-26-44 0-54C26-44 30-10 0 14z"></path></g><path fill="#58b86a" d="M284 430h44v94q0 12-12 12h-20q-12 0-12-12z"></path><path fill="#58b86a" d="M462 430h44v94q0 12-12 12h-20q-12 0-12-12z"></path><path fill="none" stroke-width="47" stroke-linecap="round" d="M290 412c-60 26-146 18-174-34-26-54 44-104 88-62 26 32-10 68-38 48"></path><path fill="none" stroke="#7fb7ff" stroke-width="29" stroke-linecap="round" d="M290 412c-60 26-146 18-174-34-26-54 44-104 88-62 26 32-10 68-38 48"></path><ellipse fill="#7ed957" cx="380" cy="402" rx="144" ry="88"></ellipse><g fill="#4fae4a" stroke="none"><circle cx="330" cy="352" r="15"></circle><circle cx="386" cy="340" r="11"></circle><circle cx="286" cy="394" r="12"></circle><circle cx="350" cy="410" r="10"></circle></g><path fill="#7ed957" d="M306 440h52v96q0 12-12 12h-28q-12 0-12-12z"></path><path fill="none" stroke-width="7" stroke-linecap="round" d="M320 548v-10M332 548v-10M344 548v-10"></path><path fill="#7ed957" d="M424 440h52v96q0 12-12 12h-28q-12 0-12-12z"></path><path fill="none" stroke-width="7" stroke-linecap="round" d="M438 548v-10M450 548v-10M462 548v-10"></path><path fill="#ff9f43" d="M620 330A21 21 0 0 1 609 373A21 21 0 0 1 580 406A21 21 0 0 1 539 421A21 21 0 0 1 495 416A21 21 0 0 1 459 391A21 21 0 0 1 439 352A21 21 0 0 1 439 308A21 21 0 0 1 459 269A21 21 0 0 1 495 244A21 21 0 0 1 539 239A21 21 0 0 1 580 254A21 21 0 0 1 609 287A21 21 0 0 1 620 330z"></path><circle fill="#ffe04d" cx="464" cy="320" r="11"></circle><circle fill="#ffe04d" cx="480" cy="284" r="11"></circle><circle fill="#ffe04d" cx="512" cy="264" r="11"></circle><path fill="#fff6dc" d="M506 318c4-30 18-56 42-78-2 30-6 56-14 82z"></path><path fill="#fff6dc" d="M538 322c10-32 28-60 54-82-4 30-12 60-24 88z"></path><path fill="#b48cf2" d="M480 330c20-30 80-30 110 0 25 20 50 45 65 70 10 20-5 40-30 38-35-2-85-8-115-28-25-18-40-55-30-80z"></path><path fill="#fff6dc" d="M620 372c4-18 12-30 26-40 0 18-2 32-8 46z"></path><ellipse fill="#ff8fab" cx="574" cy="398" rx="14" ry="8.68"></ellipse><g><ellipse fill="#2d2440" stroke="none" cx="572" cy="362" rx="11" ry="13.2"></ellipse><circle fill="#fff" stroke="none" cx="576.4" cy="356.5" r="4.4"></circle></g><path fill="none" stroke-width="7" stroke-linecap="round" d="M600 412q14 9 28 0"></path><circle fill="#2d2440" stroke="none" cx="644" cy="398" r="2.6"></circle></g></svg></span>
+      <span class="name">Build a Dino</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/goodnight/" style="--i:19; --rim:#5b62c9; --rim-dark:#3b419c; --tint:#e4e6fb" aria-keyshortcuts="N" data-say="Goodnight, animals!">
+      <span class="pic" aria-hidden="true">🌙</span>
+      <span class="name">Goodnight Animals</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/spin/" style="--i:20; --rim:#5dba52; --rim-dark:#3a8a34; --tint:#dcf5d6" aria-keyshortcuts="I" data-say="Spin a dino!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/dino.png" alt="" style="width:92%;height:92%;object-fit:contain"></span>
+      <span class="name">Spin a Dino</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/dig/" style="--i:21; --rim:#c98a3d; --rim-dark:#935c1c; --tint:#f7e3bd" aria-keyshortcuts="Q" data-say="Dino dig!">
+      <span class="pic" aria-hidden="true">🦴</span>
+      <span class="name">Dino Dig</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/pizza/" style="--i:22; --rim:#e8502f; --rim-dark:#b5341a; --tint:#ffe9c9" aria-keyshortcuts="Z" data-say="Pizza party!">
+      <span class="pic" aria-hidden="true">🍕</span>
+      <span class="name">Pizza Party</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/fishing/" style="--i:23; --rim:#1f86b5; --rim-dark:#125f85; --tint:#d3eefb" aria-keyshortcuts="V" data-say="Go fishing!">
+      <span class="pic pic-svg" aria-hidden="true"><svg viewBox="-126 -100 212 200" style="width:84%;height:84%" aria-hidden="true"><g transform="rotate(-8)" stroke="#2d2440" stroke-width="6" stroke-linejoin="round"><path d="M-62 0C-84-14-96-44-116-42-124-22-108-10-108 0-108 10-124 22-116 42-96 44-84 14-62 0Z" fill="#ff7a2e"></path><path d="M-34-48C-18-82 18-84 34-66 28-60 30-52 34-46Z" fill="#ff7a2e"></path><path d="M-20 50C-22 68-10 76 6 74 4 66 8 58 14 50Z" fill="#ff7a2e"></path><ellipse rx="78" ry="56" fill="#ff9f43"></ellipse><path d="M-50-41q-10 41 0 82M46-43q13 43 0 86" stroke="#fff" stroke-width="11" fill="none" opacity=".85"></path><ellipse rx="78" ry="56" fill="none"></ellipse><circle cx="55" cy="-13" r="10" fill="#fff" stroke-width="4"></circle><circle cx="57" cy="-13" r="5" fill="#2d2440" stroke="none"></circle><path d="M52 13q8 8 17 2" fill="none" stroke-width="5" stroke-linecap="round"></path><circle r="38" fill="#fffdf8" stroke-width="5"></circle><path d="M-14-20H13L-3-4C18-5 20 22-2 22-9 22-14 19-17 14" fill="none" stroke-width="10" stroke-linecap="round"></path></g></svg></span>
+      <span class="name">Go Fishing</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/mix/" style="--i:24; --rim:#d1499b; --rim-dark:#9c2c70; --tint:#ffe3f2" aria-keyshortcuts="X" data-say="Let's mix colors!">
+      <span class="pic pic-svg" aria-hidden="true"><svg viewBox="-190 -196 380 372" style="width:82%;height:82%" aria-hidden="true"><g transform="translate(-62 -122) scale(1.25)"><path fill="#f0443e" stroke="#2d2440" stroke-width="5" stroke-linejoin="round" d="M0-52C16-26 34-8 34 14A34 32 0 0 1-34 14C-34-8-16-26 0-52z"></path><circle cx="-10" cy="12" r="4" fill="#2d2440"></circle><circle cx="10" cy="12" r="4" fill="#2d2440"></circle><path d="M-6 19q6 6 12 0" fill="none" stroke="#2d2440" stroke-width="3" stroke-linecap="round"></path></g><g transform="translate(62 -122) scale(1.25)"><path fill="#ffd21f" stroke="#2d2440" stroke-width="5" stroke-linejoin="round" d="M0-52C16-26 34-8 34 14A34 32 0 0 1-34 14C-34-8-16-26 0-52z"></path><circle cx="-10" cy="12" r="4" fill="#2d2440"></circle><circle cx="10" cy="12" r="4" fill="#2d2440"></circle><path d="M-6 19q6 6 12 0" fill="none" stroke="#2d2440" stroke-width="3" stroke-linecap="round"></path></g><path stroke="#2d2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#d1499b" d="M-62 144H62l10 18q-72 10-144 0z"></path><ellipse stroke="#2d2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#d58ab8" rx="164" ry="65"></ellipse><clippath id="mxo"><ellipse rx="150" ry="56"></ellipse></clippath><ellipse rx="150" ry="56" fill="#f3c6de"></ellipse><g clip-path="url(#mxo)"><g transform="translate(0 0.0) scale(147.0 54.9)"><circle r="1" fill="#f0463d"></circle><path fill="#ffd01f" d="M0.000 0.000L0.014 0.043L0.027 0.087L0.041 0.130L0.059 0.172L0.086 0.210L0.123 0.244L0.170 0.269L0.225 0.286L0.283 0.295L0.342 0.300L0.396 0.305L0.445 0.315L0.486 0.336L0.521 0.366L0.549 0.405L0.573 0.447L0.600 0.487L0.633 0.518L0.679 0.534L0.740 0.528L0.814 0.498L0.897 0.442L0.817 0.577L0.717 0.697L0.599 0.801L0.466 0.885L0.322 0.947L0.170 0.985L0.014 1.000L-0.143 0.990L-0.296 0.955L-0.441 0.897L-0.441 0.897L-0.497 0.815L-0.527 0.740L-0.533 0.680L-0.518 0.634L-0.487 0.600L-0.447 0.574L-0.404 0.549L-0.366 0.521L-0.335 0.487L-0.315 0.445L-0.304 0.397L-0.299 0.342L-0.295 0.284L-0.286 0.225L-0.269 0.170L-0.243 0.123L-0.210 0.086L-0.172 0.059L-0.130 0.041L-0.087 0.027L-0.043 0.014L0.000 0.000zM0.000 0.000L-0.014 -0.043L-0.027 -0.087L-0.041 -0.130L-0.059 -0.172L-0.086 -0.210L-0.123 -0.244L-0.170 -0.269L-0.225 -0.286L-0.283 -0.295L-0.342 -0.300L-0.396 -0.305L-0.445 -0.315L-0.486 -0.336L-0.521 -0.366L-0.549 -0.405L-0.573 -0.447L-0.600 -0.487L-0.633 -0.518L-0.679 -0.534L-0.740 -0.528L-0.814 -0.498L-0.897 -0.442L-0.817 -0.577L-0.717 -0.697L-0.599 -0.801L-0.466 -0.885L-0.322 -0.947L-0.170 -0.985L-0.014 -1.000L0.143 -0.990L0.296 -0.955L0.441 -0.897L0.441 -0.897L0.497 -0.815L0.527 -0.740L0.533 -0.680L0.518 -0.634L0.487 -0.600L0.447 -0.574L0.404 -0.549L0.366 -0.521L0.335 -0.487L0.315 -0.445L0.304 -0.397L0.299 -0.342L0.295 -0.284L0.286 -0.225L0.269 -0.170L0.243 -0.123L0.210 -0.086L0.172 -0.059L0.130 -0.041L0.087 -0.027L0.043 -0.014L0.000 0.000z"></path><path d="M-.72-.3Q-.5-.72 0-.8" fill="none" stroke="#fff" stroke-width=".07" stroke-linecap="round" opacity=".6"></path></g><ellipse fill="none" stroke="#2d2440" stroke-width="3" stroke-opacity=".35" rx="146.99999999763344" ry="54.87999999911648" cy="1.2475009913970325e-9"></ellipse></g><ellipse fill="none" stroke="#2d2440" stroke-width="4" rx="150" ry="56"></ellipse><path stroke="#2d2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#fff" d="M-164 3C-160 92-104 150 0 150S160 92 164 3C150 44 84 65 0 65S-150 44-164 3z"></path><path fill="#ff8cc6" d="M-157 32C-142 70-80 91 0 91S142 70 157 32Q153 50 146 64C120 98 66 114 0 114S-120 98-146 64Q-153 50-157 32z"></path><g transform="translate(0 126) scale(1.6)"><circle cx="-9" r="3.6" fill="#2d2440"></circle><circle cx="9" r="3.6" fill="#2d2440"></circle><circle cx="-7.8" cy="-1.3" r="1.2" fill="#fff"></circle><circle cx="10.2" cy="-1.3" r="1.2" fill="#fff"></circle><ellipse cx="-16" cy="6" rx="4" ry="2.6" fill="#ff8fab" opacity=".8"></ellipse><ellipse cx="16" cy="6" rx="4" ry="2.6" fill="#ff8fab" opacity=".8"></ellipse><path d="M-5 5q5 5 10 0" fill="none" stroke="#2d2440" stroke-width="2.6" stroke-linecap="round"></path></g></svg></span>
+      <span class="name">Color Mixing</span>
+    </a>
+
+    <!-- 26: Who Said That? -->
+    <a class="game" href="https://grabe.com/sounds/" style="--i:25; --rim:#c98b4f; --rim-dark:#96602b; --tint:#fbead6" aria-keyshortcuts="Y" data-say="Who said that?">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/cow.svg" alt="" style="width:88%;height:88%;object-fit:contain"></span>
+      <span class="name">Who Said That?</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/stars/" style="--i:26; --rim:#4350b5; --rim-dark:#2a3488; --tint:#343a90" data-say="Star dots!">
+      <span class="pic pic-svg" aria-hidden="true"><svg aria-hidden="true" viewBox="62 62 376 376" style="width:100%;height:100%;overflow:hidden;border-radius:50%"><rect width="512" height="512" fill="#343a90"></rect><circle cx="90" cy="120" r="5" fill="#fff"></circle><circle cx="170" cy="84" r="4" fill="#fff"></circle><circle cx="256" cy="110" r="5" fill="#fff"></circle><circle cx="430" cy="96" r="5" fill="#fff"></circle><circle cx="330" cy="70" r="3.5" fill="#fff"></circle><circle cx="460" cy="330" r="4" fill="#fff"></circle><circle cx="70" cy="240" r="4" fill="#fff"></circle><circle cx="110" cy="420" r="5" fill="#fff"></circle><circle cx="250" cy="410" r="4" fill="#fff"></circle><circle cx="390" cy="412" r="5" fill="#fff"></circle><circle cx="320" cy="448" r="3.5" fill="#fff"></circle><circle cx="180" cy="452" r="3.5" fill="#fff"></circle><path d="M361.4 182.0L366.4 182.0L371.3 182.6L376.3 183.3L381.2 184.5L385.6 187.0L389.9 188.8L394.3 191.9L398.0 195.0L401.1 198.8L404.8 202.5L407.3 206.8L409.8 211.2L411.6 215.5L412.9 220.5L414.1 225.4L414.7 230.4L415.3 235.3L414.7 240.3L414.1 245.3L412.9 249.6L411.0 254.6L409.1 258.9L406.7 263.2L403.6 267.6L400.5 271.3L396.7 274.4L392.4 277.5L388.7 280.0L384.3 282.5L379.4 284.3L375.0 286.2L370.1 287.4L365.1 288.0L360.2 288.7L355.2 288.7L350.2 288.0L347.1 289.3L350.9 292.4L355.2 294.9L359.5 298.0L362.6 301.7L365.1 306.0L365.1 311.0L363.3 315.3L360.2 319.7L358.3 324.0L358.3 329.0L357.1 333.9L354.0 337.6L349.6 340.1L344.7 341.4L339.7 340.7L335.4 339.5L330.4 337.6L325.4 336.4L321.1 334.5L316.1 333.3L311.2 331.4L306.8 329.6L301.9 328.3L297.5 326.5L292.6 324.6L288.2 322.8L283.3 320.9L278.9 319.0L274.0 317.2L269.0 316.6L264.1 317.2L259.1 317.8L254.1 318.4L249.2 319.0L244.2 319.0L239.3 319.7L234.3 319.7L229.3 319.7L224.4 320.3L219.4 319.7L214.5 319.7L209.5 319.7L204.5 319.0L199.6 319.0L194.6 318.4L189.7 317.8L184.7 317.2L179.7 316.6L174.8 315.9L169.8 315.3L164.9 314.1L159.9 314.7L155.6 316.6L151.2 319.0L146.9 321.5L142.5 323.4L138.2 325.9L133.2 327.7L128.9 329.6L123.9 332.1L119.6 333.3L114.6 334.5L109.7 334.5L104.7 333.3L101.0 330.2L98.5 326.5L97.9 321.5L99.1 316.6L101.6 312.2L104.7 308.5L108.4 304.8L112.2 301.7L115.3 298.6L114.0 294.2L109.7 291.8L106.0 288.7L104.7 283.7L106.0 278.7L109.1 275.6L114.0 273.8L119.0 273.8L122.7 270.7L123.9 265.7L125.2 261.4L126.4 256.4L128.9 252.1L131.4 247.7L133.9 243.4L137.0 239.7L140.7 236.0L144.4 232.2L148.1 229.1L152.5 226.7L156.2 223.6L160.5 221.7L165.5 219.2L169.8 217.4L174.2 215.5L179.1 213.6L184.1 212.4L189.0 211.2L193.4 209.3L198.3 208.1L202.7 206.2L207.6 206.2L212.6 206.2L218.2 206.2L223.1 206.2L228.1 206.2L233.1 206.2L238.0 206.2L243.0 206.2L247.9 206.8L252.3 208.1L257.2 210.5L261.6 211.8L266.5 213.0L271.5 214.9L275.8 216.1L280.8 218.0L285.1 220.5L289.5 222.3L293.8 225.4L298.2 227.9L301.9 231.0L306.2 234.1L309.9 232.9L310.6 227.9L311.8 222.9L313.0 218.6L314.9 213.6L316.8 209.3L319.2 205.0L322.3 200.6L325.4 196.9L329.2 193.8L333.5 190.7L337.8 188.2L342.2 185.7L346.5 184.5L351.5 183.3L356.4 182.0z" fill="none" stroke="#ffd43b" stroke-width="26" stroke-linejoin="round" opacity=".35"></path><path d="M361.4 182.0L366.4 182.0L371.3 182.6L376.3 183.3L381.2 184.5L385.6 187.0L389.9 188.8L394.3 191.9L398.0 195.0L401.1 198.8L404.8 202.5L407.3 206.8L409.8 211.2L411.6 215.5L412.9 220.5L414.1 225.4L414.7 230.4L415.3 235.3L414.7 240.3L414.1 245.3L412.9 249.6L411.0 254.6L409.1 258.9L406.7 263.2L403.6 267.6L400.5 271.3L396.7 274.4L392.4 277.5L388.7 280.0L384.3 282.5L379.4 284.3L375.0 286.2L370.1 287.4L365.1 288.0L360.2 288.7L355.2 288.7L350.2 288.0L347.1 289.3L350.9 292.4L355.2 294.9L359.5 298.0L362.6 301.7L365.1 306.0L365.1 311.0L363.3 315.3L360.2 319.7L358.3 324.0L358.3 329.0L357.1 333.9L354.0 337.6L349.6 340.1L344.7 341.4L339.7 340.7L335.4 339.5L330.4 337.6L325.4 336.4L321.1 334.5L316.1 333.3L311.2 331.4L306.8 329.6L301.9 328.3L297.5 326.5L292.6 324.6L288.2 322.8L283.3 320.9L278.9 319.0L274.0 317.2L269.0 316.6L264.1 317.2L259.1 317.8L254.1 318.4L249.2 319.0L244.2 319.0L239.3 319.7L234.3 319.7L229.3 319.7L224.4 320.3L219.4 319.7L214.5 319.7L209.5 319.7L204.5 319.0L199.6 319.0L194.6 318.4L189.7 317.8L184.7 317.2L179.7 316.6L174.8 315.9L169.8 315.3L164.9 314.1L159.9 314.7L155.6 316.6L151.2 319.0L146.9 321.5L142.5 323.4L138.2 325.9L133.2 327.7L128.9 329.6L123.9 332.1L119.6 333.3L114.6 334.5L109.7 334.5L104.7 333.3L101.0 330.2L98.5 326.5L97.9 321.5L99.1 316.6L101.6 312.2L104.7 308.5L108.4 304.8L112.2 301.7L115.3 298.6L114.0 294.2L109.7 291.8L106.0 288.7L104.7 283.7L106.0 278.7L109.1 275.6L114.0 273.8L119.0 273.8L122.7 270.7L123.9 265.7L125.2 261.4L126.4 256.4L128.9 252.1L131.4 247.7L133.9 243.4L137.0 239.7L140.7 236.0L144.4 232.2L148.1 229.1L152.5 226.7L156.2 223.6L160.5 221.7L165.5 219.2L169.8 217.4L174.2 215.5L179.1 213.6L184.1 212.4L189.0 211.2L193.4 209.3L198.3 208.1L202.7 206.2L207.6 206.2L212.6 206.2L218.2 206.2L223.1 206.2L228.1 206.2L233.1 206.2L238.0 206.2L243.0 206.2L247.9 206.8L252.3 208.1L257.2 210.5L261.6 211.8L266.5 213.0L271.5 214.9L275.8 216.1L280.8 218.0L285.1 220.5L289.5 222.3L293.8 225.4L298.2 227.9L301.9 231.0L306.2 234.1L309.9 232.9L310.6 227.9L311.8 222.9L313.0 218.6L314.9 213.6L316.8 209.3L319.2 205.0L322.3 200.6L325.4 196.9L329.2 193.8L333.5 190.7L337.8 188.2L342.2 185.7L346.5 184.5L351.5 183.3L356.4 182.0z" fill="none" stroke="#ffe98a" stroke-width="11" stroke-linejoin="round"></path><g transform="translate(-8.120000000000005 2.839999999999975) scale(0.62)"><g stroke="#2d2440" stroke-width="9" stroke-linejoin="round"><path fill="#5fd3b0" d="M240 452 196 448q-8 4 0 10l46 16z"></path><path fill="#46b996" d="M268 462c-34 4-66 24-84 46-8 12 4 22 18 16 30-12 62-28 86-46z"></path><path fill="#46b996" d="M500 460c30-4 62 6 88 26 10 8 2 20-10 16-30-8-58-18-82-30z"></path><path fill="#5fd3b0" d="M478 456c14-24 32-46 48-60-10-50 24-98 76-96 52 2 78 52 68 92-8 34-40 56-74 58-22 2-40-4-56-14-14 10-30 20-44 30z"></path><path fill="#ffe28a" d="M222 446q153 52 306 0q14 22-6 32q-147 46-294 0q-20-10-6-32z"></path><path fill="#ff9f43" d="M222 446c0-140 306-140 306 0q-153 40-306 0z"></path><path fill="#ffd43b" d="M338 340h76l32 46-28 46h-84l-28-46z"></path><path fill="#ffd43b" d="M296 356 324 386 300 434q-28-2-56-10c2-30 22-56 52-68z"></path><path fill="#ffd43b" d="M454 356 426 386 450 434q28-2 56-10c-2-30-22-56-52-68z"></path><path fill="#5fd3b0" d="M452 466c40-10 96 14 126 50 10 12-2 24-16 18-36-12-76-24-108-40z"></path><ellipse fill="#ff8fab" cx="600" cy="398" rx="17" ry="10"></ellipse><ellipse fill="#2d2440" stroke="none" cx="626" cy="362" rx="14" ry="17"></ellipse><circle fill="#fff" stroke="none" cx="631" cy="355" r="5.5"></circle><circle fill="#fff" stroke="none" cx="622" cy="370" r="2.5"></circle><path fill="none" stroke="#2d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M636 398q14 12 28-2"></path><circle fill="#2d2440" stroke="none" cx="664" cy="368" r="2.6"></circle></g></g><g transform="translate(119.6 333.3) rotate(0) scale(0.88)"><path d="M0.0 -50.0L20.6 -28.3L47.6 -15.5L33.3 10.8L29.4 40.5L0.0 35.0L-29.4 40.5L-33.3 10.8L-47.6 -15.5L-20.6 -28.3z" fill="#ffd43b" stroke="#2d2440" stroke-width="8" stroke-linejoin="round"></path><path d="M-8-10 2-18V20" fill="none" stroke="#2d2440" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path></g><g transform="translate(202.7 206.2) rotate(0) scale(0.88)"><path d="M0.0 -50.0L20.6 -28.3L47.6 -15.5L33.3 10.8L29.4 40.5L0.0 35.0L-29.4 40.5L-33.3 10.8L-47.6 -15.5L-20.6 -28.3z" fill="#ffd43b" stroke="#2d2440" stroke-width="8" stroke-linejoin="round"></path><path d="M-12-8q0-11 12-11t12 10q0 8-24 27H13" fill="none" stroke="#2d2440" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path></g><g transform="translate(354.0 337.6) rotate(0) scale(0.88)"><path d="M0.0 -50.0L20.6 -28.3L47.6 -15.5L33.3 10.8L29.4 40.5L0.0 35.0L-29.4 40.5L-33.3 10.8L-47.6 -15.5L-20.6 -28.3z" fill="#ffd43b" stroke="#2d2440" stroke-width="8" stroke-linejoin="round"></path><path d="M-11-15q4-5 11-5 11 0 11 9t-13 9q14 0 14 10t-13 10q-8 0-13-6" fill="none" stroke="#2d2440" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></span>
+      <span class="name">Star Dots</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/blocks/" style="--i:27; --rim:#c98b52; --rim-dark:#96602c; --tint:#fbead6" data-say="Block tower!">
+      <span class="pic pic-svg" aria-hidden="true"><svg aria-hidden="true" viewBox="76 6 360 440"><g transform="rotate(0 256.0 432)"><rect x="96" y="316" width="320" height="116" rx="20" fill="#ff6b70" stroke="#2d2440" stroke-width="10"></rect><path d="M118 422h276" stroke="#d63c45" stroke-width="9" stroke-linecap="round"></path><rect x="113" y="333" width="286" height="76" rx="12" fill="#fffdf8" stroke="#d63c45" stroke-width="5"></rect><g transform="translate(256.0 373.0) scale(1.35)"><ellipse cx="-17" cy="-5" rx="5" ry="6.5" fill="#2d2440"></ellipse><ellipse cx="17" cy="-5" rx="5" ry="6.5" fill="#2d2440"></ellipse><circle cx="-15.2" cy="-7.6" r="2" fill="#fff"></circle><circle cx="18.8" cy="-7.6" r="2" fill="#fff"></circle><path d="M-8 5q8 9 16 0" stroke="#2d2440" stroke-width="4" stroke-linecap="round" fill="none"></path><ellipse cx="-29" cy="6" rx="5.5" ry="3.6" fill="#ff8fab"></ellipse><ellipse cx="29" cy="6" rx="5.5" ry="3.6" fill="#ff8fab"></ellipse></g></g><g transform="rotate(-2 259.0 316)"><rect x="146" y="206" width="226" height="110" rx="20" fill="#ffd43b" stroke="#2d2440" stroke-width="10"></rect><path d="M168 306h182" stroke="#e3a600" stroke-width="9" stroke-linecap="round"></path><rect x="163" y="223" width="192" height="70" rx="12" fill="#fffdf8" stroke="#e3a600" stroke-width="5"></rect><g transform="translate(259.0 260.0) scale(1.25)"><ellipse cx="-17" cy="-5" rx="5" ry="6.5" fill="#2d2440"></ellipse><ellipse cx="17" cy="-5" rx="5" ry="6.5" fill="#2d2440"></ellipse><circle cx="-15.2" cy="-7.6" r="2" fill="#fff"></circle><circle cx="18.8" cy="-7.6" r="2" fill="#fff"></circle><path d="M-8 5q8 9 16 0" stroke="#2d2440" stroke-width="4" stroke-linecap="round" fill="none"></path><ellipse cx="-29" cy="6" rx="5.5" ry="3.6" fill="#ff8fab"></ellipse><ellipse cx="29" cy="6" rx="5.5" ry="3.6" fill="#ff8fab"></ellipse></g></g><g transform="rotate(4 260.0 208)"><rect x="190" y="108" width="140" height="100" rx="20" fill="#56a8f2" stroke="#2d2440" stroke-width="10"></rect><path d="M212 198h96" stroke="#2676c8" stroke-width="9" stroke-linecap="round"></path><rect x="207" y="125" width="106" height="60" rx="12" fill="#fffdf8" stroke="#2676c8" stroke-width="5"></rect><g transform="translate(260.0 157.0) scale(1.05)"><ellipse cx="-17" cy="-5" rx="5" ry="6.5" fill="#2d2440"></ellipse><ellipse cx="17" cy="-5" rx="5" ry="6.5" fill="#2d2440"></ellipse><circle cx="-15.2" cy="-7.6" r="2" fill="#fff"></circle><circle cx="18.8" cy="-7.6" r="2" fill="#fff"></circle><path d="M-8 5q8 9 16 0" stroke="#2d2440" stroke-width="4" stroke-linecap="round" fill="none"></path><ellipse cx="-29" cy="6" rx="5.5" ry="3.6" fill="#ff8fab"></ellipse><ellipse cx="29" cy="6" rx="5.5" ry="3.6" fill="#ff8fab"></ellipse></g></g><path d="M0-46 13-15 46-13 20 8 29 42 0 23-29 42-20 8-46-13-13-15z" transform="translate(264 62) rotate(8) scale(.95)" fill="#ffb938" stroke="#2d2440" stroke-width="9" stroke-linejoin="round"></path></svg></span>
+      <span class="name">Block Tower</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/rocket/" style="--i:28; --rim:#4d5fb8; --rim-dark:#303f8c; --tint:#dfe5ff" data-say="Rocket countdown! Blast off!">
+      <span class="pic" aria-hidden="true">🚀</span>
+      <span class="name">Rocket Countdown</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/maze/" style="--i:29; --rim:#1fb39a; --rim-dark:#117a68; --tint:#f4ca7d" data-say="Take me home!">
+      <span class="pic pic-svg" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 512 512" style="width:100%;height:100%;border-radius:50%;overflow:hidden"><rect width="512" height="512" fill="#f4ca7d"></rect><path d="M-30 330H420" fill="none" stroke="#d29a4c" stroke-width="196"></path><path d="M-30 330H420" fill="none" stroke="#fff4d6" stroke-width="172"></path><path d="M300-20Q330 20 306 62T306 146 306 230 306 314 306 398 306 540H560V-20z" transform="translate(66 0)" fill="#fff" opacity=".8"></path><path d="M300-20Q330 20 306 62T306 146 306 230 306 314 306 398 306 540H560V-20z" transform="translate(88 0)" fill="#4cc3ec" stroke="#fff" stroke-width="9"></path><g transform="translate(96 146) scale(1.05)"><path stroke="#2d2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#ff8fab" d="M-12 30C-46 14-44-34 0-36 44-34 46 14 12 30L16 40H-16z"></path><path fill="none" stroke="#2d2440" stroke-width="3.5" stroke-linecap="round" opacity=".55" d="M0-26V24M-16-22-6 24M16-22 6 24M-30-6-11 22M30-6 11 22"></path></g><g transform="translate(226 158) scale(.72)"><path stroke="#2d2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#b48cf2" d="M-12 30C-46 14-44-34 0-36 44-34 46 14 12 30L16 40H-16z"></path><path fill="none" stroke="#2d2440" stroke-width="3.5" stroke-linecap="round" opacity=".55" d="M0-26V24M-16-22-6 24M16-22 6 24M-30-6-11 22M30-6 11 22"></path></g><g transform="translate(236 316) scale(.72) translate(-426 -430)"><g stroke="#2d2440" stroke-width="9" stroke-linejoin="round"><path fill="#5fd3b0" d="M240 452 196 448q-8 4 0 10l46 16z"></path><path fill="#46b996" d="M268 462c-34 4-66 24-84 46-8 12 4 22 18 16 30-12 62-28 86-46z"></path><path fill="#46b996" d="M500 460c30-4 62 6 88 26 10 8 2 20-10 16-30-8-58-18-82-30z"></path><path fill="#5fd3b0" d="M478 456c14-24 32-46 48-60-10-50 24-98 76-96 52 2 78 52 68 92-8 34-40 56-74 58-22 2-40-4-56-14-14 10-30 20-44 30z"></path><path fill="#ffe28a" d="M222 446q153 52 306 0q14 22-6 32q-147 46-294 0q-20-10-6-32z"></path><path fill="#ff9f43" d="M222 446c0-140 306-140 306 0q-153 40-306 0z"></path><path fill="#ffd43b" d="M338 340h76l32 46-28 46h-84l-28-46z"></path><path fill="#ffd43b" d="M296 356 324 386 300 434q-28-2-56-10c2-30 22-56 52-68z"></path><path fill="#ffd43b" d="M454 356 426 386 450 434q28-2 56-10c-2-30-22-56-52-68z"></path><path fill="#5fd3b0" d="M452 466c40-10 96 14 126 50 10 12-2 24-16 18-36-12-76-24-108-40z"></path><ellipse fill="#ff8fab" cx="600" cy="398" rx="17" ry="10"></ellipse><ellipse fill="#2d2440" stroke="none" cx="626" cy="362" rx="14" ry="17"></ellipse><circle fill="#fff" stroke="none" cx="631" cy="355" r="5.5"></circle><circle fill="#fff" stroke="none" cx="622" cy="370" r="2.5"></circle><path fill="none" stroke="#2d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M636 398q14 12 28-2"></path><circle fill="#2d2440" stroke="none" cx="664" cy="368" r="2.6"></circle></g></g></svg></span>
+      <span class="name">Take Me Home</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/weather/" style="--i:30; --rim:#5aa9ff; --rim-dark:#2f78cc; --tint:#dcedff" data-say="Weather dress-up!">
+      <span class="pic pic-svg" aria-hidden="true"><svg aria-hidden="true" viewBox="235 -30 390 390" style="width:86%;height:86%;overflow:hidden"><g><g transform="translate(460 104) rotate(-9)"><path fill="none" stroke="#2d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M0 0V408q0 24 22 24t22-20"></path><path fill="none" stroke="#c98a4b" stroke-width="6" stroke-linecap="round" d="M0 0V408q0 24 22 24t22-20"></path><path stroke="#2d2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="M0 -124v-16"></path><path fill="#ff5a5f" stroke="#2d2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="M-196 4C-186-170 186-170 196 4Q163-22 131 4 98-22 65 4 32-22 0 4-32-22-65 4-98-22-131 4-163-22-196 4z"></path><path fill="#ffa3a5" stroke="#2d2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="M-65 4C-62-60-34-110 0-126 34-110 62-60 65 4Q32-22 0 4-32-22-65 4z"></path></g></g><path fill="#c48a5a" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" d="M320 480h66v126h-66z"></path><ellipse fill="#c48a5a" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" cx="350" cy="610" rx="46" ry="25"></ellipse><path fill="none" stroke="#2d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M334 622v8M350 624v8M366 622v8"></path><g transform="translate(800 0) scale(-1 1)"><path fill="#c48a5a" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" d="M320 480h66v126h-66z"></path><ellipse fill="#c48a5a" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" cx="350" cy="610" rx="46" ry="25"></ellipse><path fill="none" stroke="#2d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M334 622v8M350 624v8M366 622v8"></path></g><ellipse fill="#c48a5a" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" cx="400" cy="430" rx="112" ry="106"></ellipse><ellipse fill="#f3d2a8" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" cx="400" cy="450" rx="66" ry="66"></ellipse><g><path fill="#ffd23b" stroke="#2d2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="M322 348Q400 322 478 348C516 398 528 462 526 524Q400 562 274 524C272 462 284 398 322 348z"></path><path fill="#ffeb9c" stroke="#2d2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="M318 352Q400 322 482 352 466 398 400 400 334 398 318 352z"></path><path fill="none" stroke="#2d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M400 400V546M312 484h48M440 484h48"></path><g fill="#fff" stroke="#2d2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="400" cy="424" r="10"></circle><circle cx="400" cy="466" r="10"></circle><circle cx="400" cy="508" r="10"></circle></g></g><g transform="translate(298 420) rotate(24)"><ellipse fill="#c48a5a" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" rx="34" ry="58"></ellipse></g><g transform="translate(502 420) scale(-1 1) rotate(24)"><ellipse fill="#c48a5a" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" rx="34" ry="58"></ellipse></g><g><g transform="translate(298 420) rotate(24)"><path fill="#ffd23b" stroke="#2d2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="M-39 30V-14a39 50 0 0 1 78 0V30Q0 44-39 30z"></path><path fill="none" stroke="#ffeb9c" stroke-width="7" stroke-linecap="round" d="M-24 -10q2-26 16-36"></path></g><g transform="translate(502 420) scale(-1 1) rotate(24)"><path fill="#ffd23b" stroke="#2d2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="M-39 30V-14a39 50 0 0 1 78 0V30Q0 44-39 30z"></path><path fill="none" stroke="#ffeb9c" stroke-width="7" stroke-linecap="round" d="M-24 -10q2-26 16-36"></path></g></g><circle fill="#c48a5a" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" cx="318" cy="168" r="38"></circle><circle fill="#f3d2a8" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" cx="318" cy="168" r="19"></circle><g transform="translate(800 0) scale(-1 1)"><circle fill="#c48a5a" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" cx="318" cy="168" r="38"></circle><circle fill="#f3d2a8" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" cx="318" cy="168" r="19"></circle></g><ellipse fill="#c48a5a" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" cx="400" cy="240" rx="100" ry="100"></ellipse><ellipse fill="#f3d2a8" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" cx="400" cy="282" rx="50" ry="38"></ellipse><ellipse fill="#2d2440" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" cx="400" cy="266" rx="18" ry="12"></ellipse><ellipse fill="#ff8fab" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" cx="334" cy="270" rx="14" ry="9"></ellipse><g transform="translate(800 0) scale(-1 1)"><ellipse fill="#ff8fab" stroke="#2d2440" stroke-width="9" stroke-linejoin="round" cx="334" cy="270" rx="14" ry="9"></ellipse></g><path fill="none" stroke="#2d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M400 278v12"></path><g transform="translate(362 226) scale(1)"><path fill="none" stroke="#2d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M-14 5q14 -18 28 0"></path></g><g transform="translate(438 226) scale(1)"><path fill="none" stroke="#2d2440" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M-14 5q14 -18 28 0"></path></g><g transform="translate(400 299) scale(0.85)"><path stroke="#2d2440" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#b8324f" d="M-20 -6h40q-2 26-20 26t-20-26z"></path><path fill="#ff8fab" d="M-10 14q10-9 20 0-4 5-10 5t-10-5z"></path></g><g><path fill="#ffd23b" stroke="#2d2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="M324 176C312 76 488 76 476 176z"></path><path fill="#ffeb9c" stroke="#2d2440" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" d="M258 194C286 146 514 146 542 194 470 204 440 186 400 186 360 186 330 204 258 194z"></path><path fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8" d="M350 134q8-18 26-24"></path></g></svg></span>
+      <span class="name">Weather Dress-Up</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/dinopuzzle/" style="--i:31; --rim:#e0629a; --rim-dark:#a93a6d; --tint:#ffc4da" data-say="Dino puzzle!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192.png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Dino Puzzle</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/bay/" style="--i:32; --rim:#39b3c2; --rim-dark:#207f8c; --tint:#c8bdf0" data-say="Bobble Bay!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(1).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Bobble Bay</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/sky/" style="--i:33; --rim:#4aa8e8; --rim-dark:#2479b8; --tint:#d6f1ff" data-say="Weather painter!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(2).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Weather Painter</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/town/" style="--i:34; --rim:#ef7d3c; --rim-dark:#b8521a; --tint:#cdeefc" data-say="Tiny Town!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(3).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Tiny Town</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/tub/" style="--i:35; --rim:#ff8fb8; --rim-dark:#c95c86; --tint:#c9eef8" data-say="Bubble bath garden!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(4).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Bubble Bath Garden</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/valley/" style="--i:36; --rim:#5bbf6a; --rim-dark:#377f44; --tint:#bfe8f7" data-say="Dino Valley!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(5).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Dino Valley</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/math/" style="--i:37; --rim:#f4a51c; --rim-dark:#b06f00; --tint:#c9f0fb" data-say="Duck math!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon.svg" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Duck Math</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/pond/" style="--i:38; --rim:#33a9c9; --rim-dark:#157a96; --tint:#c6ecfa" data-say="Letter Pond!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(6).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Letter Pond</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/critters/" style="--i:39; --rim:#f25c54; --rim-dark:#b8322c; --tint:#c4ecfb" data-say="Counting critters!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(7).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Counting Critters</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/shapes/" style="--i:40; --rim:#7c8cff; --rim-dark:#4f5bd0; --tint:#ffe7b0" data-say="Shape Shop!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(8).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Shape Shop</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/sink/" style="--i:41; --rim:#ff9f43; --rim-dark:#c96f1c; --tint:#d8f0fb" data-say="Sink or float!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(9).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Sink or Float</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/melt/" style="--i:41; --rim:#4a90e2; --rim-dark:#2c68b0; --tint:#ffe694" data-say="Melt or freeze!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(10).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Melt or Freeze</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/pattern/" style="--i:42; --rim:#3f9be8; --rim-dark:#1f6fb8; --tint:#dcefff" data-say="Pattern train!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(11).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Pattern Train</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/story/" style="--i:43; --rim:#8c6cf0; --rim-dark:#5d3fc0; --tint:#ffe6c4" data-say="Story builder!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(12).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Story Builder</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/memory/" style="--i:44; --rim:#7a6cf0; --rim-dark:#4e40b4; --tint:#ffd9ba" data-say="Animal memory!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon(1).svg" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Animal Memory</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/ducks/" style="--i:45; --rim:#ffb21a; --rim-dark:#b87400; --tint:#a5efec" data-say="Find the ducks!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(13).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Find the Ducks</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/bridge/" style="--i:46; --rim:#b5763a; --rim-dark:#7f4d1e; --tint:#bfe9ff" data-say="Build a bridge!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(14).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Build a Bridge</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/turtles/" style="--i:46; --rim:#2fb578; --rim-dark:#1d7f52; --tint:#fbe4b4" data-say="Find the baby turtles!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(15).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Find the Baby Turtles</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/big/" style="--i:47; --rim:#e5534b; --rim-dark:#b8322e; --tint:#cdeefe" data-say="Big and small!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(16).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Big and Small</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/odd/" style="--i:54; --rim:#a66be0; --rim-dark:#7440ab; --tint:#f1e4ff" data-say="Odd one out!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(17).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Odd One Out</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/rhyme/" style="--i:48; --rim:#2f9be0; --rim-dark:#1c6fae; --tint:#bfe7fb" data-say="Rhyme boat!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(18).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Rhyme Boat</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/park/" style="--i:49; --rim:#f08c1a; --rim-dark:#b8620a; --tint:#cfeefd" data-say="Opposites park!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(19).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Opposites Park</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/faces/" style="--i:50; --rim:#ff6f9f; --rim-dark:#c93e73; --tint:#ffe6d6" data-say="Feelings faces!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(20).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Feelings Faces</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/brush/" style="--i:51; --rim:#7c6ad6; --rim-dark:#5443a8; --tint:#d9f2fb" data-say="Tooth brushing buddy!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(21).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Tooth Brushing Buddy</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/magnet/" style="--i:52; --rim:#ff5a5f; --rim-dark:#c22f3d; --tint:#ffe08a" data-say="Magnet magic!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(22).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Magnet Magic</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/inside/" style="--i:55; --rim:#c25ad6; --rim-dark:#8a33a0; --tint:#ffe08a" data-say="What's inside?">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(23).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">What's Inside?</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/code/" style="--i:56; --rim:#3fae5a; --rim-dark:#267a3c; --tint:#a5dc86" data-say="Tell the turtle!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(24).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Tell the Turtle</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/theater/" style="--i:57; --rim:#6a5fc0; --rim-dark:#443a8e; --tint:#fff0b0" data-say="Shadow theater!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(25).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Shadow Theater</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/seesaw/" style="--i:58; --rim:#ff7a5c; --rim-dark:#b8401f; --tint:#d6f1ff" data-say="Seesaw balance!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(26).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Seesaw Balance</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/marble/" style="--i:59; --rim:#9b6cf0; --rim-dark:#6d46c9; --tint:#fff1d0" data-say="Marble run!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon(2).svg" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Marble Run</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/phonics/" style="--i:60; --rim:#e8792b; --rim-dark:#a84c0c; --tint:#d3f3c0" data-say="Monkey says!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon(3).svg" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Monkey Says</span>
+    </a>
+
+    <a class="game" href="https://grabe.com/dance/" style="--i:61; --rim:#e0559b; --rim-dark:#a62f6c; --tint:#e4d4ff" data-say="Caterpillar dance!">
+      <span class="pic" aria-hidden="true"><img src="./Games for Hue_files/icon-192(27).png" alt="" style="width:100%;height:100%;border-radius:50%"></span>
+      <span class="name">Caterpillar Dance</span>
+    </a>
+  </nav>
+</main>
+<button id="more" type="button" aria-label="Back to the first games" class="up"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.500l8 8 8-8"></path></svg></button>
+<script>
+(() => {
+  'use strict';
+  const games = [...document.querySelectorAll('.game')];
+  let leaving = false;
+
+  // A short happy chime, the same kind the games use.
+  let ac;
+  function chime(i) {
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const base = 523.25 * Math.pow(2, [0, 2, 4, 5, 7, 9, 11, 12, 14, 16][i % 10] / 12); // each button its own note
+      [0, .09, .18].forEach((t, k) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine';
+        o.frequency.value = base * [1, 1.25, 1.5][k];
+        g.gain.setValueAtTime(0, ac.currentTime + t);
+        g.gain.linearRampToValueAtTime(.18, ac.currentTime + t + .02);
+        g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + t + .35);
+        o.connect(g).connect(ac.destination);
+        o.start(ac.currentTime + t);
+        o.stop(ac.currentTime + t + .4);
+      });
+    } catch {}
+  }
+
+  function say(text) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = .9; u.pitch = 1.2;
+      speechSynthesis.speak(u);
+    } catch {}
+  }
+
+  // Tap a game: it bounces, chimes, says its name, then opens.
+  function go(el) {
+    if (leaving) return;
+    leaving = true;
+    const i = games.indexOf(el);
+    el.classList.add('go');
+    chime(i);
+    say(el.dataset.say);
+    setTimeout(() => { location.href = el.href; }, 900);
+  }
+
+  games.forEach(el => el.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; // let grown-ups open in a new tab
+    e.preventDefault();
+    go(el);
+  }));
+
+  // Keyboard: each button lists its own keys in aria-keyshortcuts ("1 A"). The first ten games have a
+  // number and a letter, later ones a letter. Other keys do nothing, so mashing is safe.
+  const keys = new Map(games.flatMap(el =>
+    (el.getAttribute('aria-keyshortcuts') || '').toLowerCase().split(/\s+/).filter(Boolean).map(k => [k, el])));
+  addEventListener('keydown', e => {
+    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    const el = keys.get(e.key.toLowerCase());
+    if (el) { e.preventDefault(); go(el); }
+  });
+
+  // Fit every game on one screen: try each number of columns and keep the one with the biggest buttons.
+  // When width is what limits them (phones held upright), the buttons grow taller to use the spare height.
+  // Below SMALL pixels wide they would be hard for a toddler to hit: then use bigger buttons and scroll.
+  const SMALL = 96, COMFY = 104;
+  const more = document.getElementById('more');
+  const stage = document.querySelector('.stage'), nav = document.querySelector('.games'), title = document.querySelector('h1');
+  function fit() {
+    document.body.classList.remove('scrolls');
+    const pad = parseFloat(getComputedStyle(stage).paddingLeft) * 2;
+    const w = stage.clientWidth - pad;
+    const head = title.offsetHeight ? title.offsetHeight + parseFloat(getComputedStyle(stage).rowGap) : 0;
+    const h = stage.clientHeight - pad - head;
+    const n = games.length, gap = Math.max(8, Math.min(28, Math.min(w, h) * .025));
+    let best = null;
+    for (let cols = 1; cols <= n; cols++) {
+      const rows = Math.ceil(n / cols);
+      const cw = (w - gap * (cols - 1)) / cols, ch = (h - gap * rows) / rows; // one spare gap for the shadows
+      const card = Math.min(cw, ch / 1.08, 250);
+      if (!best || card > best.card + .5) best = { cols, card, tall: card < 250 ? Math.max(1.08, Math.min(1.32, ch / card)) : 1.08 };
+    }
+    if (best.card < SMALL) {
+      document.body.classList.add('scrolls');
+      const sw = stage.clientWidth - pad, cols = Math.max(3, Math.floor((sw + gap) / (COMFY + gap)));
+      best = { cols, card: Math.min(250, (sw - gap * (cols - 1)) / cols), tall: 1.08 };
+    }
+    const set = (k, v) => nav.style.setProperty(k, v);
+    set('--g', gap + 'px');
+    set('--card', Math.floor(best.card) + 'px');
+    set('--card-h', Math.floor(best.card * best.tall) + 'px');
+    set('--pic', (.5 + (best.tall - 1.08) * .5).toFixed(3));
+    nav.style.maxWidth = Math.floor(best.card) * best.cols + gap * (best.cols - 1) + 1 + 'px';
+    arrow();
+  }
+  // The arrow goes down a screenful at a time, and back to the top from the bottom.
+  function arrow() {
+    const end = stage.scrollTop + stage.clientHeight >= stage.scrollHeight - 8;
+    more.classList.toggle('up', end);
+    more.setAttribute('aria-label', end ? 'Back to the first games' : 'More games');
+  }
+  more.addEventListener('click', () => {
+    const top = more.classList.contains('up') ? 0 : stage.scrollTop + stage.clientHeight * .8;
+    stage.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    chime(top ? 4 : 0);
+  });
+  stage.addEventListener('scroll', () => {
+    arrow();
+    try { sessionStorage.setItem('home-scroll', stage.scrollTop); } catch {}
+  }, { passive: true });
+  fit();
+  // Back from a game: show the same buttons she was looking at.
+  try { stage.scrollTop = +sessionStorage.getItem('home-scroll') || 0; } catch {}
+  addEventListener('resize', fit);
+  document.fonts?.ready.then(fit);
+
+  // Coming back with the browser's Back button: reset so the buttons work again.
+  addEventListener('pageshow', () => {
+    leaving = false;
+    games.forEach(el => el.classList.remove('go'));
+  });
+})();
+</script>
+<script>sessionStorage.setItem('fromHome', '1'); /* lets the games show their "All games" button inside the installed app */</script>
+
+
+</body></html>
